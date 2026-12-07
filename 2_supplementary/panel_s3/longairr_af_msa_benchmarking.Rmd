@@ -119,12 +119,12 @@ read_summary_counts <- function(path) {
 
   ig_productive <- df %>%
     filter(Step == "AIRR", str_detect(PathInfo, "Ig$"), OutputDescription == "Productive receptor sequences") %>%
-    slice(1) %>%
+    dplyr::slice(1) %>%
     pull(OutputReads)
 
   tcr_productive <- df %>%
     filter(Step == "AIRR", str_detect(PathInfo, "TCR$"), OutputDescription == "Productive receptor sequences") %>%
-    slice(1) %>%
+    dplyr::slice(1) %>%
     pull(OutputReads)
 
   tibble(consensus_pass_input = df %>%

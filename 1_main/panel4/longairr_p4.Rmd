@@ -82,6 +82,12 @@ ggsave("~/mnt_AG_Imkeller/group_members/schuck/manuscripts/longairr/3_revision/1
 ggsave("~/mnt_AG_Imkeller/group_members/schuck/manuscripts/longairr/3_revision/1_full_pds/p4.png", plot=p4_combined,width = 7.5, height = 8.5)
 ```
 
+proper pdf size
+```{r}
+ggsave("~/mnt_AG_Imkeller/group_members/schuck/manuscripts/longairr/3_revision/1_full_pds/final_figure_pdfs/p4.pdf", plot=p4_combined, units="mm", width = 180, height = 215 )
+```
+
+
 ```{r}
 sessionInfo()
 ```

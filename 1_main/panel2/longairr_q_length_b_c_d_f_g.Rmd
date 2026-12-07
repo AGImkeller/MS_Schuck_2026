@@ -421,8 +421,13 @@ p2_g_tcr <- p2_g_tcr + patchwork::plot_annotation(theme = theme(plot.margin = ma
 
 p2_g_tcr
 
-saveRDS(p2_g_tcr, file.path(save_dir, "p2_g_tcr.rds"))
+#saveRDS(p2_g_tcr, file.path(save_dir, "p2_g_tcr.rds"))
 ```
+
+```{r}
+save_dir
+```
+
 
 p2 g + f
 ```{r, warning=FALSE}

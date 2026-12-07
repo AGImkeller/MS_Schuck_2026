@@ -393,7 +393,6 @@ clone_subtitle <- paste(
   "IGKV1-13*02,IGKV1D-13*01,IGKV1D-13*02 | IGKJ4*01 |",
   "TGTCAACAGTTTAATACTTACCCTCACGCGCTCACTTTC")
 
-
 l_clone_ex <- clone_pick_df2 %>%
   drop_na() %>%
   mutate(n_umi_bin = case_when(

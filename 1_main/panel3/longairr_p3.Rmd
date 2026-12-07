@@ -34,6 +34,11 @@ ggsave("~/mnt_AG_Imkeller/group_members/schuck/manuscripts/longairr/3_revision/1
 ggsave("~/mnt_AG_Imkeller/group_members/schuck/manuscripts/longairr/3_revision/1_full_pds/p3_split.png", plot=p3_complete,width = 7.5, height = 4.2)
 ```
 
+proper pdf size
+```{r}
+ggsave("~/mnt_AG_Imkeller/group_members/schuck/manuscripts/longairr/3_revision/1_full_pds/final_figure_pdfs/p3.pdf", plot=p3_complete, units="mm", width = 180, height = 110 )
+```
+
 
 ```{r}
 sessionInfo()

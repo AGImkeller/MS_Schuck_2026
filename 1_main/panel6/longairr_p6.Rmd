@@ -45,6 +45,8 @@ panel_margin <- theme(plot.margin = margin(0, 0, 0, 0))
 ```
 
 ```{r, fig.width=7.5, fig.height=8}
+spot_diameter <- 55.42804 #from longairr_clone_lineage_zoom.Rmd script
+
 # Extract tissue panels and legends.
 richness_panel <- cowplot::get_panel(p6_a + theme(legend.position = "none"))
 spatial_panel <- cowplot::get_panel(p6_c + theme(legend.position = "none"))
@@ -113,7 +115,27 @@ ggsave("~/mnt_AG_Imkeller/group_members/schuck/manuscripts/longairr/3_revision/1
 ```
 
 ```{r}
+p6_final
+```
+
+pdf version
+
+```{r, fig.height=180/25.4, fig.width=180/25.4}
+p6_final
+```
+
+
+
+```{r}
+ggsave("~/mnt_AG_Imkeller/group_members/schuck/manuscripts/longairr/3_revision/1_full_pds/final_figure_pdfs/p6.pdf", plot=p6_final, units="mm", width = 180, height = 180 )
+```
+
+
+```{r}
 sessionInfo()
 ```
+
+
+
 
 

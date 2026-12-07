@@ -434,7 +434,6 @@ p_detail_spatial <- p_detail_spatial +
   theme(panel.border = element_blank(),
         plot.background = element_blank())
 p_detail_spatial
-
 ```
 
 

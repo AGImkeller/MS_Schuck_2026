@@ -16,6 +16,9 @@ output: html_document
 library(ggplot2)
 library(patchwork)
 library(cowplot)
+#library(pdftools)
+library(magick)
+library(pdftoppm)
 ```
 
 ```{r}
@@ -28,7 +31,6 @@ metro <- png::readPNG("~/mnt_AG_Imkeller/group_members/schuck/manuscripts/longai
 metro_plot <- ggdraw() + draw_image(metro)
 ```
 
-
 ```{r, fig.width=7, fig.height=8}
 combined_fig1 <- plot_grid(workflow_plot + theme(plot.margin = margin(5, 5, 5, 5)),
   metro_plot + theme(plot.margin = margin(5, 5, 5, 5)),
@@ -37,9 +39,34 @@ combined_fig1 <- plot_grid(workflow_plot + theme(plot.margin = margin(5, 5, 5, 5
 combined_fig1
 ```
 
+
 ```{r}
 ggsave("~/mnt_AG_Imkeller/group_members/schuck/manuscripts/longairr/3_revision/1_full_pds/p1.pdf", plot=combined_fig1,width = 7, height = 8)
 ggsave("~/mnt_AG_Imkeller/group_members/schuck/manuscripts/longairr/3_revision/1_full_pds/p1.png", plot=combined_fig1,width = 7, height = 8)
+```
+
+-- pdf version
+```{r}
+workflow <- magick::image_read_pdf("~/mnt_AG_Imkeller/group_members/schuck/manuscripts/longairr/3_revision/2_main/panel1/figures/final/LongAIRR_metro2.drawio.pdf")  
+workflow_plot <- ggdraw() + draw_image(workflow)
+
+
+#metro <- png::readPNG("~/mnt_AG_Imkeller/group_members/schuck/manuscripts/longairr/main/panel1/figures/metromap_transparent.png")
+metro <- magick::image_read_pdf("~/mnt_AG_Imkeller/group_members/schuck/manuscripts/longairr/3_revision/2_main/panel1/figures/final/LongAIRR_workflow_cropped.pdf")
+metro_plot <- ggdraw() + draw_image(metro)
+```
+
+
+```{r, fig.height=175/25.4, fig.width=165/25.4}
+combined_fig1 <- plot_grid(workflow_plot + theme(plot.margin = margin(l=0, 5, 5, 5)), metro_plot + theme(plot.margin = margin(l=0, 5, 5, 5)),
+  ncol = 1, labels = c("a", "b"), rel_heights = c(0.7, 0.3), label_size = 7, label_fontfamily = "Helvetica", label_x = 0.005, label_y = 0.995)
+
+combined_fig1
+```
+
+
+```{r}
+ggsave("~/mnt_AG_Imkeller/group_members/schuck/manuscripts/longairr/3_revision/1_full_pds/final_figure_pdfs/p1.pdf", plot=combined_fig1, units = "mm", width = 165, height = 175)
 ```
 
 ```{r}

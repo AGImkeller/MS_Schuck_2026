@@ -72,7 +72,15 @@ ggsave("~/mnt_AG_Imkeller/group_members/schuck/manuscripts/longairr/3_revision/1
 ggsave("~/mnt_AG_Imkeller/group_members/schuck/manuscripts/longairr/3_revision/1_full_pds/p5.png", plot=p5_full_new,width = 8.5, height = 5)
 ```
 
+pdf version
+```{r, fig.height=135/25.4, fig.width=180/25.4}
+p5_full_new <- plot_grid(p5_ab, p5_b_c_f, nrow=2, rel_heights = c(0.85,1))
+p5_full_new
+```
 
+```{r}
+ggsave("~/mnt_AG_Imkeller/group_members/schuck/manuscripts/longairr/3_revision/1_full_pds/final_figure_pdfs/p5.pdf", plot=p5_full_new, units="mm", width = 180, height = 135 )
+```
 
 ```{r}
 sessionInfo()
