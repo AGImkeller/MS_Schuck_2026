@@ -16,9 +16,9 @@ output: html_document
 library(ggplot2)
 library(patchwork)
 library(cowplot)
-#library(pdftools)
+library(pdftools)
 library(magick)
-library(pdftoppm)
+#library(pdftoppm)
 ```
 
 ```{r}
@@ -57,17 +57,71 @@ metro_plot <- ggdraw() + draw_image(metro)
 ```
 
 
+
 ```{r, fig.height=175/25.4, fig.width=165/25.4}
-combined_fig1 <- plot_grid(workflow_plot + theme(plot.margin = margin(l=0, 5, 5, 5)), metro_plot + theme(plot.margin = margin(l=0, 5, 5, 5)),
-  ncol = 1, labels = c("a", "b"), rel_heights = c(0.7, 0.3), label_size = 7, label_fontfamily = "Helvetica", label_x = 0.005, label_y = 0.995)
+combined_fig1 <- plot_grid(metro_plot + theme(plot.margin = margin(l=0, 5, 5, 5)), workflow_plot + theme(plot.margin = margin(l=0, 5, 5, 5)),
+  ncol = 1, labels = c("a", "b"), rel_heights = c(0.3, 0.7), label_size = 7, label_fontfamily = "Helvetica", label_x = 0.005, label_y = 0.995)
 
 combined_fig1
 ```
-
-
 ```{r}
 ggsave("~/mnt_AG_Imkeller/group_members/schuck/manuscripts/longairr/3_revision/1_full_pds/final_figure_pdfs/p1.pdf", plot=combined_fig1, units = "mm", width = 165, height = 175)
 ```
+
+latex version for vectorized export
+
+```{r}
+panel_dir <- path.expand(paste0(
+  "~/mnt_AG_Imkeller/group_members/schuck/manuscripts/longairr/",
+  "3_revision/2_main/panel1/figures/final"
+))
+panel_a <- file.path(panel_dir, "LongAIRR_workflow_cropped.pdf")
+panel_b <- file.path(panel_dir, "LongAIRR_metro2.drawio.pdf")
+out <- file.path(panel_dir, "p1_vector_30-70.pdf")
+
+latex <- Sys.which("pdflatex")
+stopifnot(nzchar(latex), file.exists(panel_a), file.exists(panel_b))
+
+tmp <- tempfile("fig1_")
+dir.create(tmp)
+stopifnot(
+  file.copy(panel_a, file.path(tmp, "a.pdf")),
+  file.copy(panel_b, file.path(tmp, "b.pdf"))
+)
+
+tex <- r"(
+\documentclass{article}
+\usepackage[paperwidth=165mm,paperheight=175mm,margin=0mm]{geometry}
+\usepackage{graphicx}
+\pagestyle{empty}
+\setlength{\unitlength}{1mm}
+\newcommand{\panelletter}[1]{%
+  {\fontfamily{phv}\selectfont\fontsize{7}{8}\selectfont #1}}
+\AddToHook{shipout/foreground}{%
+  \setlength{\unitlength}{1mm}%
+  \put(0.825,-2.8){\makebox(0,0)[l]{\panelletter{\textbf{a}}}}%
+  \put(82.5,-27.25){\makebox(0,0){%
+    \includegraphics[width=161mm,height=47.5mm,keepaspectratio]{a.pdf}}}%
+  \put(0.825,-55.3){\makebox(0,0)[l]{\panelletter{\textbf{b}}}}%
+  \put(82.5,-114.75){\makebox(0,0){%
+    \includegraphics[width=161mm,height=117.5mm,keepaspectratio]{b.pdf}}}%
+}
+\begin{document}
+\null
+\end{document}
+)"
+writeLines(tex, file.path(tmp, "fig1.tex"))
+
+log <- local({
+  old <- setwd(tmp)
+  on.exit(setwd(old))
+  system2(latex, c("-interaction=nonstopmode", "-halt-on-error", "fig1.tex"),
+          stdout = TRUE, stderr = TRUE)
+})
+if (!is.null(attr(log, "status"))) stop(paste(tail(log, 15), collapse = "\n"))
+stopifnot(file.copy(file.path(tmp, "fig1.pdf"), out, overwrite = TRUE))
+```
+
 
 ```{r}
 sessionInfo()
